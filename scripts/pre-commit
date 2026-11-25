@@ -1,0 +1,20 @@
+#!/bin/sh
+# Pre-commit hook: lint, format check and the whole test suite. A failing check blocks the
+# commit. Install it with scripts/install-hooks.sh (or scripts/install-hooks.ps1).
+set -e
+
+if [ -x .venv/bin/python ]; then
+    PY=.venv/bin/python
+elif [ -x .venv/Scripts/python.exe ]; then
+    PY=.venv/Scripts/python.exe
+else
+    PY=python
+fi
+
+echo "[pre-commit] ruff check"
+"$PY" -m ruff check .
+echo "[pre-commit] ruff format --check"
+"$PY" -m ruff format --check .
+echo "[pre-commit] pytest"
+"$PY" -m pytest -q
+echo "[pre-commit] all checks passed"

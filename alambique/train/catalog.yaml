@@ -1,0 +1,88 @@
+# Catalog of target models: a DATA file, not code.
+# The frontier of small open models moves fast: re-evaluate it every distillation
+# cycle. Entry criteria: open weights, native tool calling in the chat template,
+# fits a 12 GB profile, a QLoRA track record.
+#
+# Fields:
+#   template     how tool calls are translated in the dataset (alambique/dataset/templates.py):
+#                hermes = Qwen/SmolLM (ChatML + <tool_call>), mistral = Mistral family
+#   profiles     doctor profiles where training fits
+#   tool_weight  oversampling of examples with tool calls in training
+#   hf_id        check it on Hugging Face before the first training run of each model
+catalog_version: 1
+models:
+  # ── Class A: best results (needs a 12 GB GPU) ──────────────────────────
+  qwen3-8b:
+    hf_id: Qwen/Qwen3-8B
+    params_b: 8
+    model_class: A
+    license: apache-2.0
+    template: hermes
+    profiles: [cuda-12gb, rocm-12gb]
+    seq_len: 4096
+    qlora: {r: 16, alpha: 32, dropout: 0.05, lr: 2.0e-4, epochs: 2, batch_size: 1, grad_accum: 8}
+    tool_weight: 2
+    gguf_quant: Q4_K_M
+    notes: Recommended default for the GPU profile; a reliable local tool-calling reference.
+  qwen25-coder-7b:
+    hf_id: Qwen/Qwen2.5-Coder-7B-Instruct
+    params_b: 7
+    model_class: A
+    license: apache-2.0
+    template: hermes
+    profiles: [cuda-12gb, rocm-12gb]
+    seq_len: 4096
+    qlora: {r: 16, alpha: 32, dropout: 0.05, lr: 2.0e-4, epochs: 2, batch_size: 1, grad_accum: 8}
+    tool_weight: 2
+    gguf_quant: Q4_K_M
+    notes: Code-specialized; mature Unsloth recipes.
+  ministral3-8b:
+    hf_id: mistralai/Ministral-3-8B-Instruct-2512
+    params_b: 8
+    model_class: A
+    license: apache-2.0
+    template: mistral
+    profiles: [cuda-12gb, rocm-12gb]
+    seq_len: 4096
+    qlora: {r: 16, alpha: 32, dropout: 0.05, lr: 2.0e-4, epochs: 2, batch_size: 1, grad_accum: 8}
+    tool_weight: 2
+    gguf_quant: Q4_K_M
+    notes: The Mistral-family option that fits in 12 GB; native function calling.
+
+  # ── Class B: very light (runs on the CPU profile; GGUF ~1-2.5 GB) ──────
+  ministral3-3b:
+    hf_id: mistralai/Ministral-3-3B-Instruct-2512
+    params_b: 3
+    model_class: B
+    license: apache-2.0
+    template: mistral
+    profiles: [cuda-12gb, rocm-12gb, cuda-6gb, cpu-12gb]
+    seq_len: 4096
+    qlora: {r: 16, alpha: 32, dropout: 0.05, lr: 2.0e-4, epochs: 3, batch_size: 1, grad_accum: 8}
+    tool_weight: 2
+    gguf_quant: Q4_K_M
+    notes: Built for function calling and structured JSON; the best agentic pick of its class.
+  smollm3-3b:
+    hf_id: HuggingFaceTB/SmolLM3-3B
+    params_b: 3
+    model_class: B
+    license: apache-2.0
+    template: hermes
+    profiles: [cuda-12gb, rocm-12gb, cuda-6gb, cpu-12gb]
+    seq_len: 4096
+    qlora: {r: 16, alpha: 32, dropout: 0.05, lr: 2.0e-4, epochs: 3, batch_size: 1, grad_accum: 8}
+    tool_weight: 2
+    gguf_quant: Q4_K_M
+    notes: Best of the 3B scale; fully open training, good for reproducible experiments.
+  qwen25-coder-3b:
+    hf_id: Qwen/Qwen2.5-Coder-3B-Instruct
+    params_b: 3
+    model_class: B
+    license: other  # Qwen Research License for this 3B variant
+    template: hermes
+    profiles: [cuda-12gb, rocm-12gb, cuda-6gb, cpu-12gb]
+    seq_len: 4096
+    qlora: {r: 16, alpha: 32, dropout: 0.05, lr: 2.0e-4, epochs: 3, batch_size: 1, grad_accum: 8}
+    tool_weight: 2
+    gguf_quant: Q4_K_M
+    notes: The class B ceiling for code on the CPU profile.

@@ -1,0 +1,10 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# The eval render's golden files: the comparison is byte for byte and CI runs on Windows.
+# If these two became CRLF on checkout, the prompt parity test would fail without anyone
+# touching the code.
+tests/fixtures/*.jinja text eol=lf
+tests/fixtures/*.prompt text eol=lf
+scripts/pre-commit text eol=lf
+scripts/*.sh text eol=lf

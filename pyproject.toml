@@ -1,0 +1,69 @@
+[project]
+name = "alambique"
+version = "0.3.0"
+description = "Capture your interactions with frontier AI models, curate them into a dataset and distill them into small local models."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Bruno Esteves" }]
+dependencies = [
+    "click>=8.1",
+    "httpx>=0.27",
+    # The eval renders the chat template with the SAME engine as training (Jinja2 via
+    # transformers): the tool menu comes out single-quoted there and as JSON in
+    # llama.cpp's minja. Without it there is no paired prompt between models.
+    "jinja2>=3.1",
+    "mcp>=1.2",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+# ruff pinned to the 0.15 line: formatting changes between minors, and an open floor
+# (`>=0.8`) made CI install a newer version than the one used to format the tree, so
+# `ruff format --check` broke without anyone touching the code.
+dev = ["pytest>=8.0", "ruff>=0.15,<0.16"]
+# Local training (distill). Heavy: only install it on the machine that will train.
+# On an NVIDIA GPU, `pip install unsloth` on top speeds training up and saves VRAM (optional).
+# Floors match the API the generated train_qlora.py uses and was validated against
+# (transformers 5.x: `dtype=`, `eval_strategy=`; trl 1.x: `SFTConfig(max_length=)`,
+# `processing_class=`). Older floors (transformers 4.49 / trl 0.15) installed versions
+# where those calls break: false reproducibility.
+train = [
+    "torch>=2.4",
+    "transformers>=5.0",
+    "peft>=0.14",
+    "trl>=1.0",
+    "datasets>=3.0",
+    "bitsandbytes>=0.45; platform_machine != 'arm64'",
+]
+
+[project.urls]
+Documentation = "https://github.com/GitLuci/alambique/tree/main/docs"
+
+[project.scripts]
+alambique = "alambique.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["alambique"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = [
+    "E", "W",   # pycodestyle
+    "F",        # pyflakes
+    "I",        # isort
+    "B",        # bugbear (common pitfalls)
+    "UP",       # pyupgrade
+    "SIM",      # simplifications
+    "RUF",
+]

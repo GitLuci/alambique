@@ -1,0 +1,14 @@
+.venv/
+.venv-train/
+.venv-unsloth/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+*.db
+*.db-wal
+*.db-shm
+unsloth_compiled_cache/
+scratchpad/
+.venv/
