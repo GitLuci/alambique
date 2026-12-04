@@ -21,6 +21,7 @@ model must beat its own base model on a tool-calling suite built from held-out d
 | Training examples | 8,612 decision windows (seq 4096) | 28,529 decision windows |
 | Hardware | free Kaggle GPU (2× T4), 539 steps over 2 time-capped sessions with checkpoint resume | 1,784 steps over 5 sessions |
 | Output | GGUF Q4_K_M, 1.83 GB | same format |
+| Evaluation hardware | AMD RX 7600 (8 GB), 32 GB RAM; LM Studio and llama.cpp (Vulkan) | same |
 
 The base model in every comparison is the same SmolLM3-3B at the same quantization (Q4_K_M).
 

@@ -99,9 +99,11 @@ Everything lives in `~/.alambique/` (override with `ALAMBIQUE_HOME`). Backup = c
 | Distillation: doctor, QLoRA recipes (CUDA, CPU, TPU), eval with provenance | done, used for 2 cycles |
 | More collectors (Cursor), `uvx` packaging, automated GGUF conversion | planned |
 
-Full cycles have been trained on NVIDIA GPUs (a 6 GB laptop GPU and 2× T4); the TPU v5e
-path has run training smoke tests. The AMD/ROCm and CPU-only training profiles are
-specified but not yet exercised on real hardware.
+Hardware used so far: early runs and benchmarks on an NVIDIA RTX 3060 Laptop (6 GB);
+cycles 1b and 2 on Kaggle's free 2× Tesla T4; training smoke tests on a TPU v5e-8;
+evaluation on an AMD RX 7600 (8 GB, llama.cpp Vulkan and LM Studio) with 32 GB of RAM.
+The AMD/ROCm and CPU-only training profiles are specified but not yet exercised on real
+hardware.
 
 ## Tests
 
