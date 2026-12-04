@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import sqlite3
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Any
@@ -122,11 +123,24 @@ def capture(
 # most recent `timestamp` (capture writes it on create and on replace). NOT updated_at: it comes
 # after `messages` in the record, and reading it walks the JSON overflow pages (690 ms against
 # 0.3 ms on the largest bucket); this query may only use columns stored before `messages`.
-_SQL_CANDIDATES = (
-    "SELECT id, octet_length(messages) FROM interactions INDEXED BY idx_interactions_session"
-    " WHERE session_id = ? AND source_tool = 'proxy'"
-    " ORDER BY octet_length(messages) DESC, timestamp DESC, rowid DESC"
-)
+def _size_expr(version: tuple[int, ...] = sqlite3.sqlite_version_info) -> str:
+    """Byte size of `messages`. octet_length() exists only from SQLite 3.43 (CI runners and
+    older Pythons ship less); below that, length() of a BLOB cast is the byte size."""
+    if tuple(version) >= (3, 43, 0):
+        return "octet_length(messages)"
+    return "length(CAST(messages AS BLOB))"
+
+
+def _sql_candidates(version: tuple[int, ...] = sqlite3.sqlite_version_info) -> str:
+    size = _size_expr(version)
+    return (
+        f"SELECT id, {size} FROM interactions INDEXED BY idx_interactions_session"
+        " WHERE session_id = ? AND source_tool = 'proxy'"
+        f" ORDER BY {size} DESC, timestamp DESC, rowid DESC"
+    )
+
+
+_SQL_CANDIDATES = _sql_candidates()
 
 
 def _candidates(store: Store, key: str) -> list[tuple[str, int]]:

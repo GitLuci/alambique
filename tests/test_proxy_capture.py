@@ -375,7 +375,9 @@ def test_the_longest_wins_even_with_fewer_bytes_than_a_prefix_full_of_cache_cont
     long_, _ = store.add_interaction(
         Interaction(session_id=base["session_id"], source_tool="proxy", messages=long_msgs)
     )
-    size_of = dict(store.conn.execute("SELECT id, octet_length(messages) FROM interactions"))
+    from alambique.proxy.capture import _size_expr
+
+    size_of = dict(store.conn.execute(f"SELECT id, {_size_expr()} FROM interactions"))
     assert size_of[short.interaction_id] > size_of[long_]  # the cheap order sees the short first
 
     request, response = _pair(["hi", "u"], "r2")
@@ -383,6 +385,32 @@ def test_the_longest_wins_even_with_fewer_bytes_than_a_prefix_full_of_cache_cont
     result = capture(store, "anthropic", request, response, stream=False)
     assert result.outcome == "replaced"
     assert result.interaction_id == long_
+
+
+def test_candidates_work_on_sqlite_without_octet_length(store):
+    """octet_length() exists only from SQLite 3.43; CI runners and older Pythons ship less.
+    Below that version the query measures the size with length(CAST(... AS BLOB)) (bytes)."""
+    import alambique.proxy.capture as capture_mod
+
+    old = capture_mod._sql_candidates((3, 40, 1))
+    assert "octet_length" not in old
+    new = capture_mod._sql_candidates((3, 43, 0))
+    assert "octet_length" in new
+
+    request, response = _pair(["hi", "u"], "r1")
+    result = capture(store, "anthropic", request, response, stream=False)
+    session = store.conn.execute(
+        "SELECT session_id FROM interactions WHERE id = ?", (result.interaction_id,)
+    ).fetchone()[0]
+    rows_old = store.conn.execute(old, (session,)).fetchall()
+    assert [r[0] for r in rows_old] == [result.interaction_id]
+    assert rows_old[0][1] == len(
+        store.conn.execute(
+            "SELECT messages FROM interactions WHERE id = ?", (result.interaction_id,)
+        )
+        .fetchone()[0]
+        .encode("utf-8")
+    )
 
 
 def test_the_candidate_order_only_reads_columns_stored_before_messages(store):
