@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-labelledby="t d">
+  <title id="t">Alambique (desenho a preto e branco)</title>
+  <desc id="d">Hand-drawn black and white ink illustration of a traditional still, with hatching.</desc>
+  <defs>
+    <!-- hand-drawn wobble -->
+    <filter id="wobble" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="wobbleWash" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="G" yChannelSelector="R"/>
+    </filter>
+
+    <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+      <line x1="0" y1="0" x2="0" y2="9" stroke="#1a1a1a" stroke-width="2.2"/>
+    </pattern>
+    <pattern id="hatchFine" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#1a1a1a" stroke-width="1.6"/>
+    </pattern>
+    <linearGradient id="fadeR" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0.35" stop-color="#000"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="fadeB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0.3" stop-color="#000"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <mask id="mPot"><rect x="100" y="380" width="360" height="260" fill="url(#fadeR)"/></mask>
+    <mask id="mDome"><rect x="200" y="180" width="160" height="160" fill="url(#fadeR)"/></mask>
+    <mask id="mBarrel"><rect x="510" y="300" width="170" height="300" fill="url(#fadeR)"/></mask>
+    <mask id="mBrick"><rect x="110" y="590" width="330" height="130" fill="url(#fadeB)"/></mask>
+    <clipPath id="cPot"><ellipse cx="275" cy="500" rx="148" ry="112"/></clipPath>
+    <clipPath id="cDome"><path d="M218 318 C206 244 244 200 275 196 C306 200 344 244 332 318 C305 330 245 330 218 318 Z"/></clipPath>
+    <clipPath id="cNeck"><path d="M222 408 C236 372 244 340 246 310 H304 C306 340 314 372 328 408 C300 420 250 420 222 408 Z"/></clipPath>
+    <clipPath id="cBarrel"><rect x="520" y="318" width="150" height="270" rx="22"/></clipPath>
+    <clipPath id="cBrick"><path d="M120 600 H430 V700 a14 14 0 0 1 -14 14 H134 a14 14 0 0 1 -14 -14 Z"/></clipPath>
+  </defs>
+
+  <!-- ink -->
+  <g filter="url(#wobble)" fill="none" stroke="#1a1a1a" stroke-linecap="round" stroke-linejoin="round">
+    <!-- ground strokes -->
+    <path d="M70 722 C200 730 330 716 470 724 M520 724 C600 718 680 728 740 722" stroke-width="3"/>
+    <path d="M110 736 C230 742 330 734 440 740 M560 738 C640 734 700 740 730 736" stroke-width="2" opacity="0.7"/>
+
+    <!-- furnace -->
+    <path d="M120 600 H430 V700 a14 14 0 0 1 -14 14 H134 a14 14 0 0 1 -14 -14 Z" stroke-width="4.5"/>
+    <path d="M120 636 H430 M120 672 H430 M190 600 V636 M300 600 V636 M370 600 V636 M155 636 V672 M245 636 V672 M335 636 V672 M405 636 V672 M190 672 V712 M300 672 V712 M370 672 V712" stroke-width="2.6"/>
+    <g clip-path="url(#cBrick)" mask="url(#mBrick)"><rect x="110" y="590" width="330" height="130" fill="url(#hatchFine)" stroke="none"/></g>
+    <!-- fire opening and flame -->
+    <path d="M228 714 V672 a47 47 0 0 1 94 0 V714" stroke-width="4.5"/>
+    <path d="M232 712 V674 a43 43 0 0 1 86 0 V712 Z" fill="#1a1a1a" stroke="none" opacity="0.88"/>
+    <path d="M275 706 c-30 -4 -36 -30 -20 -48 c2 14 12 18 18 14 c-6 -20 6 -34 18 -42 c0 18 22 28 16 52 c-4 16 -16 22 -32 24 Z" stroke="#1a1a1a" stroke-width="3.5" fill="#ffffff"/>
+    <path d="M276 700 c-12 -3 -14 -14 -7 -22 c1 6 5 8 8 6 c-1 -8 3 -12 7 -15 c1 8 9 11 6 22 c-2 6 -7 8 -14 9 Z" stroke="none" fill="#1a1a1a"/>
+
+    <!-- pot -->
+    <ellipse cx="275" cy="500" rx="148" ry="112" stroke-width="5"/>
+    <ellipse cx="275" cy="503" rx="144" ry="108" stroke-width="1.6" opacity="0.5"/>
+    <g clip-path="url(#cPot)" mask="url(#mPot)"><rect x="100" y="380" width="360" height="260" fill="url(#hatch)" stroke="none"/></g>
+    <g clip-path="url(#cPot)"><rect x="360" y="380" width="100" height="260" fill="url(#hatchFine)" stroke="none"/></g><path d="M172 452 C200 424 248 414 296 416" stroke-width="3" opacity="0.6"/>
+    <path d="M137 524 C162 604 388 604 413 524" stroke-width="3.5"/>
+    <g fill="#1a1a1a" stroke="none"><circle cx="170" cy="562" r="3.6"/><circle cx="205" cy="580" r="3.6"/><circle cx="245" cy="590" r="3.6"/><circle cx="285" cy="592" r="3.6"/><circle cx="325" cy="586" r="3.6"/><circle cx="362" cy="572" r="3.6"/></g>
+
+    <!-- neck -->
+    <path d="M222 408 C236 372 244 340 246 310 H304 C306 340 314 372 328 408" stroke-width="4.5"/>
+    <path d="M222 408 C250 420 300 420 328 408" stroke-width="3"/>
+    <g clip-path="url(#cNeck)"><rect x="280" y="300" width="60" height="130" fill="url(#hatch)" stroke="none" opacity="0.9"/></g>
+    <path d="M238 352 H312 M236 362 H314" stroke-width="2.6"/>
+
+    <!-- helmet -->
+    <path d="M218 318 C206 244 244 200 275 196 C306 200 344 244 332 318 C305 330 245 330 218 318 Z" stroke-width="5"/>
+    <g clip-path="url(#cDome)" mask="url(#mDome)"><rect x="200" y="180" width="160" height="160" fill="url(#hatch)" stroke="none"/></g>
+    <g clip-path="url(#cDome)"><rect x="310" y="180" width="50" height="160" fill="url(#hatchFine)" stroke="none"/></g><path d="M240 288 C238 252 254 226 270 216" stroke-width="3" opacity="0.6"/>
+    <path d="M226 304 C255 314 295 314 324 304 M228 314 C256 324 294 324 322 314" stroke-width="2.6"/>
+    <path d="M268 198 V178 M282 198 V178" stroke-width="3.5"/>
+    <circle cx="275" cy="168" r="14" stroke-width="4.5"/>
+    <path d="M268 163 C270 160 273 159 276 160" stroke-width="2.4" opacity="0.6"/>
+
+    <!-- swan neck -->
+    <path d="M326 250 C412 214 484 230 548 322" stroke-width="4.5"/>
+    <path d="M326 274 C408 240 472 254 530 336" stroke-width="4.5"/>
+    <path d="M360 262 C420 238 470 250 512 306 M372 274 C420 258 462 268 500 318" stroke-width="2" opacity="0.55"/>
+    <circle cx="326" cy="262" r="17" stroke-width="4.5"/>
+
+    <!-- barrel -->
+    <rect x="520" y="318" width="150" height="270" rx="22" stroke-width="5"/>
+    <g clip-path="url(#cBarrel)" mask="url(#mBarrel)"><rect x="510" y="300" width="170" height="300" fill="url(#hatch)" stroke="none"/></g>
+    <path d="M520 358 H670 M520 366 H670 M520 540 H670 M520 548 H670" stroke-width="2.8"/>
+    <g clip-path="url(#cBarrel)"><rect x="632" y="300" width="50" height="300" fill="url(#hatchFine)" stroke="none"/></g><path d="M536 336 V574" stroke-width="2.6" opacity="0.55"/>
+    <rect x="510" y="304" width="170" height="26" rx="13" stroke-width="5"/>
+    <circle cx="540" cy="330" r="14" stroke-width="4.5"/>
+    <path d="M552 398 H638 M552 438 H638 M552 478 H638 M552 518 H638 M552 398 C528 408 528 428 552 438 M638 438 C662 448 662 468 638 478 M552 478 C528 488 528 508 552 518" stroke-width="3.4" opacity="0.7"/>
+
+    <!-- spout, drop, bottle -->
+    <path d="M588 588 V626 M602 588 V626 M588 626 C590 632 600 632 602 626" stroke-width="4"/>
+    <path d="M595 636 c-5 7 -5 13 0 16 c5 -3 5 -9 0 -16 Z" stroke-width="2.6" fill="#ffffff"/>
+    <path d="M572 676 H618 V706 a12 12 0 0 1 -12 12 H584 a12 12 0 0 1 -12 -12 Z" stroke-width="4"/>
+    <path d="M586 676 V658 H604 V676" stroke-width="4"/>
+    <path d="M574 692 C585 688 605 696 616 692" stroke-width="2.4"/><path d="M578 700 L588 692 M586 708 L600 694 M598 712 L612 698 M608 714 L616 706" stroke-width="2"/>
+    <path d="M580 700 V710" stroke-width="2" opacity="0.5"/>
+
+    <!-- steam -->
+    <path d="M250 150 c-16 -18 16 -30 0 -52 c-8 -10 4 -20 6 -26 M302 144 c-16 -18 16 -30 0 -52 c-8 -10 4 -20 6 -26" stroke-width="3" opacity="0.55"/>
+  </g>
+</svg>

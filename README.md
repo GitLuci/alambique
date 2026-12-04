@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/assets/alambique-desenho-pb.svg" alt="Hand-drawn illustration of an alambique, a copper still" width="360">
+</p>
+
 # Alambique
 
 > An *alambique* is a copper still: the apparatus used for distillation. That is what this project is.
