@@ -35,6 +35,7 @@
     <clipPath id="cBrick"><path d="M120 600 H430 V700 a14 14 0 0 1 -14 14 H134 a14 14 0 0 1 -14 -14 Z"/></clipPath>
   </defs>
 
+  <rect id="paper" width="800" height="800" fill="#ffffff"/>
   <!-- ink -->
   <g filter="url(#wobble)" fill="none" stroke="#1a1a1a" stroke-linecap="round" stroke-linejoin="round">
     <!-- ground strokes -->
